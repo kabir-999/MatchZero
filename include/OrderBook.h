@@ -13,6 +13,7 @@ private:
   // Sorted DESCENDING by price — highest bid at top
   // At same price, orders sorted by timestamp (oldest first)
   // map<price, map<timestamp, Order>>
+
   std::map<double, std::map<long long, Order>, std::greater<double>> bids;
 
   // ── Ask Book (SELL orders) ───────────────────────────────────────
@@ -22,8 +23,7 @@ private:
 
   // ── Order Lookup ─────────────────────────────────────────────────
   // Fast O(1) lookup of any order by ID
-  std::unordered_map<int, Order *> order_lookup;
-
+  std::unordered_map<int, Order> order_lookup;
   // ── Trade History ────────────────────────────────────────────────
   std::vector<Trade> trades;
 

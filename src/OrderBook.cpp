@@ -5,11 +5,10 @@
 void OrderBook::addOrder(Order order) {
   if (order.side == Side::BUY) {
     bids[order.price][order.timestamp] = order;
-    order_lookup[order.id] = &bids[order.price][order.timestamp];
   } else {
     asks[order.price][order.timestamp] = order;
-    order_lookup[order.id] = &asks[order.price][order.timestamp];
   }
+  order_lookup[order.id] = order;
   matchOrders();
 }
 
@@ -56,15 +55,15 @@ bool OrderBook::cancelOrder(int order_id) {
     std::cout << "Order #" << order_id << " not found\n";
     return false;
   }
-  Order *o = it->second;
-  if (o->side == Side::BUY) {
-    bids[o->price].erase(o->timestamp);
-    if (bids[o->price].empty())
-      bids.erase(o->price);
+  Order o = it->second;
+  if (o.side == Side::BUY) {
+    bids[o.price].erase(o.timestamp);
+    if (bids[o.price].empty())
+      bids.erase(o.price);
   } else {
-    asks[o->price].erase(o->timestamp);
-    if (asks[o->price].empty())
-      asks.erase(o->price);
+    asks[o.price].erase(o.timestamp);
+    if (asks[o.price].empty())
+      asks.erase(o.price);
   }
   order_lookup.erase(it);
   std::cout << "Cancelled Order #" << order_id << "\n";
